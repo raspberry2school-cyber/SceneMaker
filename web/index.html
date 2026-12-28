@@ -1122,19 +1122,39 @@ select.sel { width: 100%; min-width: 0; font: 12px var(--font); color: var(--fg)
     applyView();
   });
   ['pointerup', 'pointercancel'].forEach(function (n) { stage.addEventListener(n, function () { pan = null; }); });
-  /* Two fingers on the stage zoom the background. */
+  /* Pinch or mouse wheel: over a character it resizes it, elsewhere it zooms the background. */
+  function charAt(point) {
+    var kids = Array.prototype.slice.call(actors.children).reverse();
+    for (var i = 0; i < kids.length; i++) if (!kids[i].hidden && hit(kids[i], point)) return charById(kids[i].dataset.id);
+    return null;
+  }
+  function resizeChar(c, size) {
+    setActive(c.id);
+    S[c.id].s = Math.round(Math.max(30, Math.min(200, size)));
+    syncControls(c); style(c);
+  }
+  stage.parentNode.addEventListener('wheel', function (e) {
+    var c = stage.contains(e.target) && e.deltaY && charAt(e);
+    if (!c) return;
+    e.preventDefault(); e.stopPropagation();
+    resizeChar(c, S[c.id].s + (e.deltaY < 0 ? 4 : -4));
+  }, { capture: true, passive: false });
   var pinch = null;
   function gap(t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); }
   stage.style.touchAction = 'pan-y';
   stage.addEventListener('touchstart', function (e) {
     if (e.touches.length !== 2) return;
     e.preventDefault(); drag = null; pan = null;
-    pinch = { d: gap(e.touches) || 1, z: view.z };
+    var a = e.touches[0], b = e.touches[1];
+    var c = charAt({ clientX: (a.clientX + b.clientX) / 2, clientY: (a.clientY + b.clientY) / 2 });
+    if (!c && charAt(a) && charAt(a) === charAt(b)) c = charAt(a);
+    pinch = { d: gap(e.touches) || 1, z: view.z, c: c, s: c ? S[c.id].s : 0 };
   }, { passive: false });
   stage.addEventListener('touchmove', function (e) {
     if (!pinch || e.touches.length !== 2) return;
     e.preventDefault(); drag = null; pan = null;
-    zoomTo(pinch.z * gap(e.touches) / pinch.d);
+    var k = gap(e.touches) / pinch.d;
+    if (pinch.c) resizeChar(pinch.c, pinch.s * k); else zoomTo(pinch.z * k);
   }, { passive: false });
   ['touchend', 'touchcancel'].forEach(function (n) { stage.addEventListener(n, function (e) { if (e.touches.length < 2) pinch = null; }); });
   stage.addEventListener('pointerup', endDrag);
