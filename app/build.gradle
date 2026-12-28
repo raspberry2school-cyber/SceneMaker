@@ -1,0 +1,11 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.spritescene'
+    compileSdk 34
+    defaultConfig { applicationId 'app.spritescene'; minSdk 26; targetSdk 34
+        versionCode(100 + ((System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer)); versionName "1.${versionCode}" }
+    signingConfigs { release {
+        storeFile file('release.keystore'); storePassword System.getenv('KEY_PASSWORD'); keyAlias 'sprite'; keyPassword System.getenv('KEY_PASSWORD') } }
+    buildTypes { release { signingConfig signingConfigs.release } }
+    sourceSets { main { assets.srcDirs = ['../web'] } }
+}
