@@ -9,8 +9,8 @@ Compose visual-novel style pictures from character sprites and backgrounds, in t
 
 ## Making a scene
 
-- Pick a background. Zoom it with the slider, the mouse wheel or a two-finger pinch, then drag to move it.
-- Show characters, drag them around, resize, mirror and filter them, and change their expressions.
+- Pick a background. Zoom with the slider, the mouse wheel or a two-finger pinch, then drag to move it.
+- Show characters, drag them around, resize (mouse wheel and finger pinch works too), mirror and filter them, and change their expressions.
 - Save your own filter presets. They work on both characters and backgrounds.
 - Add a dialogue box and stickers (sweat drop, anger vein, hearts).
 - **Copy image** puts the scene in your clipboard. If that is not possible (as in the Android app), you get a PNG file to save.
