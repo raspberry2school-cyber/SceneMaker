@@ -43,12 +43,6 @@ Tick **Upscale small images on import** to enlarge images under 1920 px with the
 2. Allow installation from that source if Android asks.
 3. To update, install the new APK **over** the old one. Do not uninstall first. There is no automatic update yet.
 
-## For the maintainer
-
-- The whole app is `web/index.html`. Committing to `main` redeploys the website and builds a new APK.
-- Signing needs the repository secrets `KEYSTORE_B64` and `KEY_PASSWORD`. Keep a private copy: without the same key, updates cannot be installed over the app.
-- Never commit the keystore or the secrets file.
-
 ## Credits
 
 Unofficial, non-commercial fan project. Fate artwork belongs to TYPE-MOON, Marvelous, Aniplex and their respective owners. It will be removed at the rights holders’ request. Not for sale or monetisation.
